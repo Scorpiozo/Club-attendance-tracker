@@ -484,7 +484,7 @@ def build_dataset() -> dict:
     if not all_df.empty:
         total_active_solvers = int(
             (
-                all_df["totalProblemsSolved"] > 5
+                all_df["totalProblemsSolved"] > 4
             ).sum()
         )
     else:
