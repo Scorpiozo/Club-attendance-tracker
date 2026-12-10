@@ -534,7 +534,7 @@ def main_page():
         active_solvers = 0
         if contest_cols:
             solved = df_members[contest_cols].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
-            active_solvers = int((solved > 0).sum())
+            active_solvers = int((solved > 4).sum())
 
         stats = [
             ('groups', 'Total Members', str(total_members),
@@ -544,7 +544,7 @@ def main_page():
             ('event_available', 'Meetings Held', str(len(meeting_cols)),
              'Recorded sessions', 'kpi-purple', 'purple-4'),
             ('bolt', 'Active Solvers', str(active_solvers),
-             'Solved \u2265 1 problem', 'kpi-amber', 'amber-5'),
+             'Solved \u2265 5 problems', 'kpi-amber', 'amber-5'),
         ]
         with ui.grid(columns=4).classes('kpi-grid-responsive w-full gap-4'):
             for icon, label, value, sub, tint_cls, icon_color in stats:
