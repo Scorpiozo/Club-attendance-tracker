@@ -69,7 +69,7 @@ def main_page():
     df_members = load_all_members()
     df_meetings = load_meeting_data()
 
-    ui.colors(primary='#3b82f6', secondary='#22d3ee', dark=True)
+    ui.colors(primary="#0089af", secondary='#22d3ee', dark=True)
     ui.dark_mode(True)
     ui.add_head_html(r'''
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,12 +84,14 @@ def main_page():
             --surface-elevated: #182231;
 
             --border: #1b2735;
-            --border-hover: #28558a;
+            --border-hover: rgba(0,137,175,0.55);
 
             --text: #e8eef7;
             --text-secondary: #9aa8b8;
             --text-muted: #667487;
 
+            --primary: #0089af;
+            --primary-rgb: 0,137,175;
             --blue: #3b82f6;
             --blue-bright: #2b97fb;
             --cyan: #22d3ee;
@@ -121,12 +123,12 @@ def main_page():
             letter-spacing: 0.01em;
         }
 
-        ::selection { background: rgba(59,130,246,0.35); color: #fff; }
+        ::selection { background: rgba(var(--primary-rgb),0.35); color: #fff; }
 
         ::-webkit-scrollbar { width: 9px; height: 9px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #24354a; border-radius: 999px; border: 2px solid var(--bg); }
-        ::-webkit-scrollbar-thumb:hover { background: #335c8f; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
         * { scrollbar-width: thin; scrollbar-color: #24354a transparent; }
 
         /* ---------------------------------------------------------------
@@ -155,21 +157,21 @@ def main_page():
         .text-rose-400 { color: var(--red) !important; }
 
         /* ---------------------------------------------------------------
-           Buttons -- primary (electric blue), secondary (elevated
+           Buttons -- primary, secondary (elevated
            charcoal), danger (restrained red). All share the lift effect.
         ------------------------------------------------------------------ */
         .bg-blue-600, .bg-emerald-600, .bg-purple-600 {
-            background-color: rgba(59,130,246,0.10) !important;
-            border: 1px solid rgba(59,130,246,0.35) !important;
-            color: var(--blue-bright) !important;
+            background-color: rgba(var(--primary-rgb),0.10) !important;
+            border: 1px solid rgba(var(--primary-rgb),0.35) !important;
+            color: var(--primary) !important;
             box-shadow: none !important;
             transition: var(--transition);
         }
         .hover\:bg-blue-500:hover, .hover\:bg-emerald-500:hover, .hover\:bg-purple-500:hover {
-            background-color: rgba(59,130,246,0.18) !important;
-            border-color: var(--blue-bright) !important;
+            background-color: rgba(var(--primary-rgb),0.18) !important;
+            border-color: var(--primary) !important;
             color: #fff !important;
-            box-shadow: 0 8px 28px rgba(37,99,235,0.18);
+            box-shadow: 0 8px 28px rgba(var(--primary-rgb),0.18);
             transform: translateY(-1px);
         }
         .bg-rose-600 {
@@ -220,7 +222,7 @@ def main_page():
         }
         .kpi-card:hover {
             border-color: var(--border-hover);
-            box-shadow: 0 8px 28px rgba(37,99,235,0.12);
+            box-shadow: 0 8px 28px rgba(var(--primary-rgb),0.12);
             transform: translateY(-1px);
         }
         .kpi-card .kpi-label {
@@ -284,9 +286,9 @@ def main_page():
         .side-nav .q-tab__icon { font-size: 18px; margin: 0; min-width: 18px; }
         .side-nav .q-tab__label { font-size: 0.85rem; line-height: 1; padding: 0; }
         .side-nav .q-tab--active {
-            color: var(--blue-bright) !important;
-            background: rgba(59,130,246,0.12);
-            box-shadow: inset 0 0 0 1px rgba(59,130,246,0.35);
+            color: var(--primary) !important;
+            background: rgba(var(--primary-rgb),0.12);
+            box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb),0.35);
         }
         .side-nav .q-tab-indicator { display: none; }
 
@@ -294,10 +296,10 @@ def main_page():
             color: var(--text);
             background: var(--surface-hover);
         }
-        .side-nav .q-tab .q-focus-helper { background: var(--blue) !important; }
+        .side-nav .q-tab .q-focus-helper { background: var(--primary) !important; }
         .side-nav .q-tab:not(.q-tab--active):hover .q-focus-helper { opacity: 0.06 !important; }
         .side-nav .q-tab--active .q-focus-helper { opacity: 0 !important; }
-        .side-nav .q-ripple { color: var(--blue); }
+        .side-nav .q-ripple { color: var(--primary); }
 
         .side-nav .q-tab:nth-child(4),
         .side-nav .q-tab:nth-child(6),
@@ -329,11 +331,11 @@ def main_page():
         }
         .q-field--outlined .q-field__control:before { border-color: var(--border) !important; }
         .q-field--outlined.q-field--focused .q-field__control:before {
-            border-color: var(--blue) !important;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb),0.18);
         }
         .q-field__label { color: var(--text-muted) !important; }
-        .q-field--focused .q-field__label { color: var(--blue-bright) !important; }
+        .q-field--focused .q-field__label { color: var(--primary) !important; }
         .q-field__native, .q-field__input { color: var(--text) !important; }
 
         /* ---------------------------------------------------------------
@@ -347,8 +349,8 @@ def main_page():
             --ag-header-foreground-color: var(--text-secondary);
             --ag-foreground-color: var(--text);
             --ag-border-color: var(--border);
-            --ag-row-hover-color: rgba(59,130,246,0.10);
-            --ag-selected-row-background-color: rgba(59,130,246,0.16);
+            --ag-row-hover-color: rgba(var(--primary-rgb),0.10);
+            --ag-selected-row-background-color: rgba(var(--primary-rgb),0.16);
             --ag-font-size: 13px;
             --ag-cell-horizontal-padding: 12px;
         }
@@ -429,18 +431,18 @@ def main_page():
         }
         .review-row:hover {
             border-color: var(--border-hover);
-            box-shadow: 0 8px 28px rgba(37,99,235,0.12);
+            box-shadow: 0 8px 28px rgba(var(--primary-rgb),0.12);
             transform: translateY(-1px);
         }
         .sev-red   { border-left: 3px solid var(--red); }
         .sev-amber { border-left: 3px solid var(--amber); }
 
-        /* Dialogs: elevated surface, stronger border, subtle blue glow */
+        /* Dialogs: elevated surface, stronger border, subtle primary glow */
         .q-dialog .q-card {
             background: var(--surface-elevated) !important;
             border: 1px solid var(--border-hover) !important;
             border-radius: var(--radius) !important;
-            box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(59,130,246,0.10);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(var(--primary-rgb),0.10);
         }
 
         .stat-divider { border-right: 1px solid var(--border); }
